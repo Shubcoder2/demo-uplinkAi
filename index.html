@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>UpLinkAI — Premium Membership ₹49</title>
+<link rel="icon" type="image/png" href="uplinkai-logo.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#07112b;--blue:#1246c6;--mid:#2460eb;--sky:#38bdf8;
+  --emerald:#10b981;--amber:#f59e0b;--rose:#f43f5e;--violet:#7c3aed;
+  --wa:#25D366;--wa2:#128C7E;--upi:#5F259F;
+  --bg:#f4f7ff;--card:#fff;--border:#e4eaf5;--text:#0f1f3d;--muted:#64748b;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+h1,h2,h3,h4{font-family:'Sora',sans-serif;}
+a{text-decoration:none;color:inherit;}
+img{display:block;max-width:100%;}
+
+/* HEADER */
+.hdr{background:rgba(7,17,43,0.97);padding:0 24px;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;border-bottom:1px solid rgba(255,255,255,0.07);}
+.hdr-logo{display:flex;align-items:center;gap:8px;}
+.hdr-logo img{height:28px;width:28px;border-radius:7px;object-fit:contain;}
+.hdr-logo-text{font-family:'Sora',sans-serif;font-size:16px;font-weight:800;background:linear-gradient(135deg,#fff,var(--sky));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hdr-back{font-size:12.5px;font-weight:600;color:rgba(255,255,255,0.45);border:1px solid rgba(255,255,255,0.12);padding:5px 12px;border-radius:7px;transition:color 0.2s;}
+.hdr-back:hover{color:#fff;}
+
+/* HERO STRIP */
+.hero-strip{
+  background:linear-gradient(135deg,#060f22,#0d2060,#1246c6);
+  padding:52px 24px 44px;text-align:center;position:relative;overflow:hidden;
+}
+.hero-strip::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.018) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;}
+.hs-inner{position:relative;z-index:1;max-width:560px;margin:0 auto;}
+.hs-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.4);color:#fbbf24;font-size:11.5px;font-weight:800;padding:5px 16px;border-radius:999px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px;animation:fadeUp 0.7s ease both;}
+.blink-dot{width:6px;height:6px;background:#fbbf24;border-radius:50%;animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.3;transform:scale(1.6);}}
+.hs-title{font-size:clamp(28px,5vw,46px);font-weight:800;color:#fff;letter-spacing:-1px;line-height:1.08;margin-bottom:12px;animation:fadeUp 0.8s ease 0.06s both;}
+.hs-title span{background:linear-gradient(90deg,#fbbf24,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hs-sub{font-size:15px;color:rgba(255,255,255,0.58);line-height:1.65;animation:fadeUp 0.9s ease 0.12s both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* STEPS INDICATOR */
+.steps-bar{display:flex;align-items:center;justify-content:center;gap:0;max-width:480px;margin:32px auto 0;padding:0 24px;}
+.step-item{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;}
+.step-circle{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;font-family:'Sora',sans-serif;border:2px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.4);background:rgba(255,255,255,0.05);transition:all 0.4s;}
+.step-circle.active{border-color:var(--amber);color:#fff;background:rgba(245,158,11,0.2);}
+.step-circle.done{border-color:var(--emerald);color:var(--emerald);background:rgba(16,185,129,0.15);}
+.step-label{font-size:10px;font-weight:700;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.5px;transition:color 0.4s;white-space:nowrap;}
+.step-label.active{color:rgba(255,255,255,0.75);}
+.step-label.done{color:var(--emerald);}
+.step-line{height:2px;flex:1;background:rgba(255,255,255,0.1);margin-bottom:22px;transition:background 0.4s;}
+.step-line.done{background:var(--emerald);}
+
+/* MAIN */
+.pay-main{max-width:560px;margin:0 auto;padding:32px 20px 80px;}
+
+/* STAGE CARDS */
+.stage{display:none;animation:fadeUp 0.5s ease both;}
+.stage.active{display:block;}
+
+/* ── STAGE 1: PLAN ── */
+.plan-card{
+  background:var(--card);border:1.5px solid var(--border);border-radius:20px;
+  overflow:hidden;box-shadow:0 4px 24px rgba(18,70,198,0.08);margin-bottom:16px;
+}
+.plan-header{
+  padding:24px 24px 20px;
+  background:linear-gradient(135deg,rgba(18,70,198,0.06),rgba(56,189,248,0.04));
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:14px;
+}
+.plan-icon{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--amber),#f97316);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.plan-title{font-size:18px;font-weight:800;color:var(--navy);}
+.plan-sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.plan-body{padding:20px 24px;}
+.plan-price-row{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.plan-price{font-size:40px;font-weight:800;color:var(--navy);font-family:'Sora',sans-serif;}
+.plan-price-meta{display:flex;flex-direction:column;gap:3px;}
+.plan-original{font-size:14px;color:var(--muted);text-decoration:line-through;}
+.plan-save{font-size:12px;background:#d1fae5;color:#065f46;padding:2px 9px;border-radius:999px;font-weight:700;display:inline-block;}
+.features-list{display:flex;flex-direction:column;gap:9px;margin-bottom:22px;}
+.feat-item{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text);}
+.feat-check{width:22px;height:22px;border-radius:6px;background:#d1fae5;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+.btn-proceed{
+  width:100%;padding:15px;
+  background:linear-gradient(135deg,var(--navy),var(--mid));
+  color:#fff;font-size:15px;font-weight:700;font-family:'Sora',sans-serif;
+  border:none;border-radius:14px;cursor:pointer;
+  box-shadow:0 6px 22px rgba(18,70,198,0.3);
+  transition:transform 0.2s,box-shadow 0.2s;
+  position:relative;overflow:hidden;
+}
+.btn-proceed::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,0.07),transparent);transform:translateX(-100%);transition:transform 0.5s;}
+.btn-proceed:hover::before{transform:translateX(100%);}
+.btn-proceed:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(18,70,198,0.4);}
+.trust-row{display:flex;gap:14px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);}
+
+/* ── STAGE 2: PAYMENT ── */
+.pay-card{background:var(--card);border:1.5px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(18,70,198,0.08);}
+.pay-card-header{padding:20px 24px;background:linear-gradient(135deg,rgba(95,37,159,0.06),rgba(18,70,198,0.04));border-bottom:1px solid var(--border);}
+.pay-card-title{font-size:16px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px;}
+.pay-card-sub{font-size:12.5px;color:var(--muted);margin-top:3px;}
+.pay-amount-strip{background:linear-gradient(135deg,var(--upi),#7c3aed);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;}
+.pa-label{font-size:13px;font-weight:600;color:rgba(255,255,255,0.7);}
+.pa-amount{font-size:24px;font-weight:800;color:#fff;font-family:'Sora',sans-serif;}
+.pay-card-body{padding:24px;}
+
+/* UPI section */
+.upi-tabs{display:flex;gap:0;background:#f1f5f9;border-radius:10px;padding:3px;margin-bottom:20px;}
+.upi-tab{flex:1;padding:9px;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;transition:all 0.2s;}
+.upi-tab.active{background:#fff;color:var(--navy);box-shadow:0 1px 6px rgba(0,0,0,0.08);}
+.upi-panel{display:none;}
+.upi-panel.active{display:block;}
+
+/* QR display */
+.qr-wrap{text-align:center;padding:20px 0;}
+.qr-box{
+  display:inline-block;padding:16px;background:#fff;
+  border:3px solid var(--upi);border-radius:16px;
+  box-shadow:0 6px 24px rgba(95,37,159,0.15);
+  position:relative;
+}
+.qr-img{width:200px;height:200px;border-radius:8px;}
+.qr-placeholder{
+  width:200px;height:200px;border-radius:8px;
+  background:linear-gradient(135deg,#f8f0ff,#ede9fe);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;border:2px dashed rgba(95,37,159,0.3);
+}
+.qr-placeholder-icon{font-size:40px;}
+.qr-placeholder-text{font-size:12px;font-weight:600;color:var(--upi);text-align:center;line-height:1.4;}
+.qr-label{font-size:11px;color:var(--muted);margin-top:10px;font-weight:600;letter-spacing:0.5px;}
+.upi-id-box{
+  background:#f8f0ff;border:1.5px solid rgba(95,37,159,0.2);
+  border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;
+}
+.upi-id-text{font-family:'DM Mono',monospace;font-size:15px;font-weight:500;color:var(--upi);}
+.copy-btn{background:var(--upi);color:#fff;border:none;padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity 0.2s;}
+.copy-btn:hover{opacity:0.85;}
+.upi-apps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;}
+.app-btn{display:flex;align-items:center;gap:6px;padding:8px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:12.5px;font-weight:600;color:var(--text);background:#fff;transition:all 0.2s;cursor:pointer;}
+.app-btn:hover{border-color:var(--upi);color:var(--upi);}
+
+/* UTR form */
+.utr-section{margin-top:20px;}
+.utr-label-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.utr-label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0.8px;text-transform:uppercase;}
+.utr-help{font-size:11.5px;color:var(--blue);cursor:pointer;}
+.form-input{
+  width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:12px;
+  font-size:14.5px;font-family:'DM Mono',monospace;color:var(--text);
+  background:#fafbff;outline:none;transition:border-color 0.2s,box-shadow 0.2s;margin-bottom:12px;
+}
+.form-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(18,70,198,0.08);}
+.form-input::placeholder{font-family:'DM Sans',sans-serif;color:#bcc4d2;}
+.name-input{font-family:'DM Sans',sans-serif;}
+.form-note{font-size:12px;color:var(--muted);line-height:1.55;margin-bottom:16px;}
+.form-note strong{color:var(--text);}
+
+.btn-submit{
+  width:100%;padding:15px;
+  background:linear-gradient(135deg,var(--emerald),#059669);
+  color:#fff;font-size:15px;font-weight:700;font-family:'Sora',sans-serif;
+  border:none;border-radius:14px;cursor:pointer;
+  box-shadow:0 6px 22px rgba(16,185,129,0.3);
+  transition:transform 0.2s,box-shadow 0.2s;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(16,185,129,0.4);}
+.btn-submit:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+
+/* ── STAGE 3: PENDING ── */
+.pending-card{background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:36px 28px;text-align:center;box-shadow:0 4px 24px rgba(18,70,198,0.08);}
+.pending-icon{font-size:52px;margin-bottom:16px;animation:bounce 1.2s ease-in-out infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+.pending-title{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:8px;}
+.pending-sub{font-size:14px;color:var(--muted);line-height:1.65;max-width:380px;margin:0 auto 24px;}
+.pending-utr{
+  background:#f8faff;border:1.5px solid var(--border);border-radius:12px;
+  padding:14px 18px;margin-bottom:20px;text-align:left;
+}
+.putr-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:4px;}
+.putr-value{font-family:'DM Mono',monospace;font-size:15px;font-weight:600;color:var(--navy);}
+.timer-box{
+  background:linear-gradient(135deg,rgba(245,158,11,0.08),rgba(249,115,22,0.06));
+  border:1.5px solid rgba(245,158,11,0.25);border-radius:12px;
+  padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;gap:10px;
+}
+.timer-icon{font-size:20px;}
+.timer-text{font-size:13.5px;color:#92400e;font-weight:600;line-height:1.5;}
+.btn-wa-check{
+  width:100%;padding:14px;background:#25D366;color:#fff;
+  font-size:14.5px;font-weight:700;font-family:'Sora',sans-serif;
+  border:none;border-radius:12px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 6px 20px rgba(37,211,102,0.3);transition:transform 0.2s,box-shadow 0.2s;
+  margin-bottom:10px;
+}
+.btn-wa-check:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(37,211,102,0.4);}
+
+/* ── STAGE 4: ACCESS GRANTED ── */
+.access-card{background:var(--card);border:2px solid #a7f3d0;border-radius:20px;padding:36px 28px;text-align:center;box-shadow:0 4px 32px rgba(16,185,129,0.12);}
+.access-anim{font-size:60px;margin-bottom:16px;animation:pop 0.6s cubic-bezier(0.34,1.56,0.64,1) both;}
+@keyframes pop{from{transform:scale(0) rotate(-20deg);opacity:0;}to{transform:scale(1) rotate(0);opacity:1;}}
+.access-title{font-size:24px;font-weight:800;color:var(--navy);margin-bottom:6px;}
+.access-sub{font-size:14.5px;color:var(--muted);line-height:1.65;max-width:380px;margin:0 auto 24px;}
+.access-links{display:flex;flex-direction:column;gap:10px;}
+.al-btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px;border-radius:12px;font-size:14.5px;font-weight:700;
+  font-family:'Sora',sans-serif;transition:transform 0.2s,box-shadow 0.2s;
+  border:none;cursor:pointer;
+}
+.alb-wa-group{background:#25D366;color:#fff;box-shadow:0 5px 18px rgba(37,211,102,0.35);}
+.alb-wa-group:hover{transform:translateY(-2px);box-shadow:0 9px 26px rgba(37,211,102,0.45);}
+.alb-wa-direct{background:#128C7E;color:#fff;}
+.alb-wa-direct:hover{transform:translateY(-2px);}
+.alb-opp{background:linear-gradient(135deg,var(--violet),var(--mid));color:#fff;}
+.alb-opp:hover{transform:translateY(-2px);}
+.access-note{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.6;}
+.confetti-bar{height:6px;background:linear-gradient(90deg,#10b981,#3b82f6,#8b5cf6,#f59e0b,#ef4444);border-radius:3px;margin-bottom:20px;animation:slide-in 0.8s ease both;}
+@keyframes slide-in{from{transform:scaleX(0);transform-origin:left;}to{transform:scaleX(1);}}
+
+/* SECURITY BADGE */
+.security-strip{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px;}
+.sec-badge{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);font-weight:600;}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);z-index:9999;background:var(--navy);color:#fff;font-size:13.5px;font-weight:600;padding:12px 22px;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,0.2);opacity:0;pointer-events:none;transition:all 0.3s;white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+.toast.green{border-left:4px solid var(--emerald);}
+.toast.blue{border-left:4px solid var(--sky);}
+
+/* RESPONSIVE */
+@media(max-width:480px){
+  .steps-bar{padding:0 12px;}
+  .step-label{font-size:9px;}
+  .pay-main{padding:24px 16px 60px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-logo">
+    <img src="uplinkai-logo.png" alt="UpLinkAI" onerror="this.style.display='none'"/>
+    <span class="hdr-logo-text">UpLinkAI</span>
+  </div>
+  <a class='hdr-back' href='/'>← Back to Home</a>
+</header>
+
+<!-- HERO -->
+<div class="hero-strip">
+  <div class="hs-inner">
+    <div class="hs-badge"><span class="blink-dot"></span>Limited Offer · Only ₹49</div>
+    <h1 class="hs-title">Get <span>Premium</span><br/>Membership</h1>
+    <p class="hs-sub">Pay ₹49 via UPI · Submit your UTR · Get instant access to mentorship, community & career opportunities</p>
+  </div>
+
+  <!-- Steps -->
+  <div class="steps-bar" id="steps-bar">
+    <div class="step-item">
+      <div class="step-circle active" id="sc1">1</div>
+      <div class="step-label active" id="sl1">Choose Plan</div>
+    </div>
+    <div class="step-line" id="line1"></div>
+    <div class="step-item">
+      <div class="step-circle" id="sc2">2</div>
+      <div class="step-label" id="sl2">Pay ₹49</div>
+    </div>
+    <div class="step-line" id="line2"></div>
+    <div class="step-item">
+      <div class="step-circle" id="sc3">3</div>
+      <div class="step-label" id="sl3">Verify</div>
+    </div>
+    <div class="step-line" id="line3"></div>
+    <div class="step-item">
+      <div class="step-circle" id="sc4">🎉</div>
+      <div class="step-label" id="sl4">Access!</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="pay-main">
+
+  <!-- ═══ STAGE 1: PLAN ═══ -->
+  <div class="stage active" id="stage1">
+    <div class="plan-card">
+      <div class="plan-header">
+        <div class="plan-icon">⭐</div>
+        <div>
+          <div class="plan-title">UpLinkAI Premium Membership</div>
+          <div class="plan-sub">One-time payment · Full opportunity access . valid till terms & conditions </div>
+        </div>
+      </div>
+      <div class="plan-body">
+        <div class="plan-price-row">
+          <div class="plan-price">₹49</div>
+          <div class="plan-price-meta">
+            <span class="plan-original">₹199</span>
+            <span class="plan-save">75% OFF — Launch Price</span>
+          </div>
+        </div>
+        <div class="features-list">
+          <div class="feat-item"><div class="feat-check">✅</div>Access to exclusive WhatsApp mentorship group</div>
+          <div class="feat-item"><div class="feat-check">✅</div>1:1 career guidance from UpLinkAI team</div>
+          <div class="feat-item"><div class="feat-check">✅</div>Job & internship referrals (insider opportunities)</div>
+          <div class="feat-item"><div class="feat-check">✅</div>Resume review by our team</div>
+          <div class="feat-item"><div class="feat-check">✅</div>Priority access to new tools & features</div>
+          <div class="feat-item"><div class="feat-check">✅</div>Shoutouts & LinkedIn recommendations</div>
+          <div class="feat-item"><div class="feat-check">✅</div>Peer learning with 5000+ students</div>
+          <div class="feat-item"><div class="feat-check">✅</div>Premium resume PDF download</div>
+        </div>
+        <button class="btn-proceed" onclick="goToStage(2)">
+          ✨ Proceed to Pay ₹49 →
+        </button>
+        <div class="trust-row">
+          <span class="trust-item">🔒 Secure UPI Payment</span>
+          <span class="trust-item">⚡ Instant Access</span>
+          <span class="trust-item">💯 No Hidden Fees</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ STAGE 2: PAYMENT ═══ -->
+  <div class="stage" id="stage2">
+    <div class="pay-card">
+      <div class="pay-card-header">
+        <div class="pay-card-title">💳 Complete Your Payment</div>
+        <div class="pay-card-sub">Pay via UPI — GPay, PhonePe, Paytm, BHIM or any UPI app</div>
+      </div>
+      <div class="pay-amount-strip">
+        <span class="pa-label">Amount to Pay</span>
+        <span class="pa-amount">₹49</span>
+      </div>
+      <div class="pay-card-body">
+
+        <!-- UPI METHOD TABS -->
+        <div class="upi-tabs">
+          <button class="upi-tab active" onclick="switchUPITab('qr',this)">📷 Scan QR</button>
+          <button class="upi-tab" onclick="switchUPITab('id',this)">📱 UPI ID</button>
+          <button class="upi-tab" onclick="switchUPITab('apps',this)">⚡ Pay Apps</button>
+        </div>
+
+        <!-- QR TAB -->
+        <div class="upi-panel active" id="upi-qr">
+          <div class="qr-wrap">
+            <div class="qr-box">
+              <img src="uplinkaipay-official.jpeg" class="qr-img" alt="UpLinkAI UPI QR Code" id="qr-image"/>
+             
+            </div>
+            <div class="qr-label">SCAN WITH ANY UPI APP</div>
+          </div>
+          <div style="text-align:center;font-size:13px;color:var(--muted);margin-top:-8px;">
+            Open GPay / PhonePe / Paytm → Scan QR → Pay <strong style="color:var(--navy);">₹49</strong>
+          </div>
+        </div>
+
+        <!-- UPI ID TAB -->
+        <div class="upi-panel" id="upi-id">
+          <div style="margin-bottom:10px;font-size:13.5px;color:var(--muted);">Copy this UPI ID and pay ₹49 from any UPI app:</div>
+          <div class="upi-id-box">
+            <!-- REPLACE with your actual UPI ID below -->
+            <span class="upi-id-text" id="upi-id-text">uplinkaipay@postbank</span>
+            <button class="copy-btn" onclick="copyUPI()">Copy</button>
+          </div>
+          <div style="font-size:12.5px;color:var(--muted);line-height:1.6;">
+            1. Open GPay, PhonePe, Paytm or any UPI app<br/>
+            2. Go to "Send Money" or "Pay" section<br/>
+            3. Enter UPI ID above and pay <strong>exactly ₹49</strong><br/>
+            4. Note down the 12-digit UTR/Transaction ID
+          </div>
+        </div>
+
+        <!-- APPS TAB -->
+        <div class="upi-panel" id="upi-apps">
+          <div style="font-size:13.5px;color:var(--muted);margin-bottom:14px;">Click your payment app to open and pay directly:</div>
+          <div class="upi-apps" style="flex-direction:column;gap:10px;">
+            <!-- REPLACE YOUR_UPI_ID in all links below -->
+            <a href="upi://pay?pa=uplinkaipay@postbank&pn=UpLinkAI&am=49&cu=INR&tn=UpLinkAI+Premium+Membership" class="app-btn" style="justify-content:center;border-color:rgba(37,211,102,0.3);background:#f0fdf4;">
+              <span style="font-size:18px;">📱</span> <span style="font-weight:700;color:#065f46;">Open UPI App to Pay ₹49</span>
+            </a>
+            <a href="gpay://upi/pay?pa=uplinkaipay@postbank&pn=UpLinkAI&am=49&cu=INR" class="app-btn" style="justify-content:center;">
+              <span>🟢</span> Pay with Google Pay
+            </a>
+            <a href="phonepe://pay?pa=uplinkaipay@postbank&pn=UpLinkAI&am=49&cu=INR" class="app-btn" style="justify-content:center;">
+              <span>🟣</span> Pay with PhonePe
+            </a>
+            <a href="paytmmp://pay?pa=uplinkaipay@postbank&pn=UpLinkAI&am=49&cu=INR" class="app-btn" style="justify-content:center;">
+              <span>🔵</span> Pay with Paytm
+            </a>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:12px;text-align:center;">App links work on mobile. On desktop, use Scan QR tab.</div>
+        </div>
+
+        <!-- UTR SUBMISSION -->
+        <div class="utr-section">
+          <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;"/>
+          <div style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px;">✅ After paying, enter your details below:</div>
+          <div style="font-size:12.5px;color:var(--muted);margin-bottom:16px;">We verify your payment and unlock access immediately.</div>
+
+          <div class="utr-label-row">
+            <div class="utr-label">Your Full Name *</div>
+          </div>
+          <input class="form-input name-input" id="inp-name" type="text" placeholder="Saurabh Tripathi" oninput="validateForm()"/>
+
+          <div class="utr-label-row">
+            <div class="utr-label">WhatsApp Number *</div>
+          </div>
+          <input class="form-input name-input" id="inp-phone" type="tel" placeholder="+91 98765 43210" oninput="validateForm()"/>
+
+          <div class="utr-label-row">
+            <div class="utr-label">UTR / Transaction ID *</div>
+            <span class="utr-help" onclick="showUTRHelp()">Where to find? ↗</span>
+          </div>
+          <input class="form-input" id="inp-utr" type="text" placeholder="e.g. 424301234567" maxlength="20" oninput="validateForm()"/>
+
+          <div class="form-note">
+            <strong>Where to find UTR?</strong> After payment → open your UPI app → Transaction history → click on this payment → copy the 12-digit UTR or Reference ID.
+          </div>
+
+          <button class="btn-submit" id="submitBtn" onclick="submitPayment()" disabled>
+            <span id="submit-icon">✅</span>
+            <span id="submit-text">Confirm Payment & Get Access</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="security-strip" style="margin-top:16px;">
+      <span class="sec-badge">🔒 No card data stored</span>
+      <span class="sec-badge">⚡ Verified in minutes</span>
+      <span class="sec-badge">💯 Manual verification</span>
+    </div>
+  </div>
+
+  <!-- ═══ STAGE 3: PENDING VERIFICATION ═══ -->
+  <div class="stage" id="stage3">
+    <div class="pending-card">
+      <div class="pending-icon">⏳</div>
+      <h2 class="pending-title">Payment Submitted!</h2>
+      <p class="pending-sub">Your details have been received. Our team is verifying your payment — this usually takes <strong>5–30 minutes</strong> during business hours.</p>
+
+      <div class="pending-utr">
+        <div class="putr-label">Your Submitted UTR</div>
+        <div class="putr-value" id="submitted-utr">—</div>
+      </div>
+
+      <div class="timer-box">
+        <div class="timer-icon">💬</div>
+        <div class="timer-text">While you wait — message us on WhatsApp with your UTR for <strong>faster verification</strong> (usually done in minutes).</div>
+      </div>
+
+      <button class="btn-wa-check" onclick="sendWhatsAppVerification()">
+        💬 Message Team for Fast Verification
+      </button>
+
+      <div style="font-size:12.5px;color:var(--muted);text-align:center;line-height:1.6;">
+        Once verified, you'll receive the WhatsApp group link directly from our team.<br/>
+        <a href="mailto:uplinkai.connect@gmail.com" style="color:var(--blue);">uplinkai.connect@gmail.com</a> for help.
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;"/>
+      <div style="text-align:center;">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">Already verified? Click below to see your extra access:</div>
+        <button onclick="goToStage(4)" style="padding:11px 22px;background:linear-gradient(135deg,var(--emerald),#059669);color:#fff;border:none;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:'Sora',sans-serif;">
+          I'm Verified → Get Access
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ STAGE 4: ACCESS GRANTED ═══ -->
+  <div class="stage" id="stage4">
+    <div class="access-card">
+      <div class="confetti-bar"></div>
+      <div class="access-anim">🎉</div>
+      <h2 class="access-title">Welcome to UpLinkAI Premium!</h2>
+      <p class="access-sub">Your payment is confirmed. You now have full access to the UpLinkAI mentorship community, career resources and team support.checkout message from team side </p>
+
+      <div class="access-links">
+        <a href="https://chat.whatsapp.com/FvAxbklgqjh7yTZ4CIm5b6" target="_blank" rel="noopener" class="al-btn alb-wa-group">
+          📱 Join  WhatsApp community Group →
+        </a>
+        <a href="https://wa.me/919286297695?text=Hi%20UpLinkAI!%20I%20just%20joined%20Premium.%20Ready%20for%20mentorship!" target="_blank" rel="noopener" class="al-btn alb-wa-direct">
+          💬 Message Team Directly
+        </a>
+        <a class='al-btn alb-opp' href='/opportunities'>
+          🚀 Explore Exclusive Opportunities
+        </a>
+      </div>
+
+      <div class="access-note">
+        ✅ Bookmark this page. Your premium access is permanent.<br/>
+        Questions? WhatsApp: <strong>+91 9286297695</strong> or email <strong>uplinkai.connect@gmail.com</strong>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* ═══ CONFIG — REPLACE THESE ═══ */
+const CONFIG = {
+  upiId: "uplinkaipay@postbank",            // ← REPLACE with your real UPI ID
+  upiName: "UpLinkAI",
+  amount: "49",
+  waNumber: "919286297695",          // ← Your WhatsApp number (with country code, no +)
+  waGroup: "https://chat.whatsapp.com/FvAxbklgqjh7yTZ4CIm5b6",
+  // qrImageUrl: "uplinkai-upi-qr.png"  // ← Uncomment and add your QR image path
+};
+
+/* ═══ STAGE NAVIGATION ═══ */
+let currentStage = 1;
+function goToStage(n) {
+  document.getElementById("stage" + currentStage).classList.remove("active");
+  document.getElementById("stage" + n).classList.add("active");
+  currentStage = n;
+  updateSteps(n);
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function updateSteps(n) {
+  for (let i = 1; i <= 4; i++) {
+    const sc = document.getElementById("sc" + i);
+    const sl = document.getElementById("sl" + i);
+    if (!sc) continue;
+    sc.classList.remove("active","done");
+    sl.classList.remove("active","done");
+    if (i < n) { sc.classList.add("done"); sl.classList.add("done"); if(i<4){const line=document.getElementById("line"+i);if(line)line.classList.add("done");} }
+    else if (i === n) { sc.classList.add("active"); sl.classList.add("active"); }
+  }
+}
+
+/* ═══ UPI TABS ═══ */
+function switchUPITab(tab, btn) {
+  document.querySelectorAll(".upi-tab").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".upi-panel").forEach(p => p.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("upi-" + tab).classList.add("active");
+}
+
+/* ═══ COPY UPI ═══ */
+function copyUPI() {
+  navigator.clipboard?.writeText(CONFIG.upiId);
+  showToast("📋 UPI ID copied: " + CONFIG.upiId, "blue");
+}
+
+/* ═══ FORM VALIDATION ═══ */
+function validateForm() {
+  const name = document.getElementById("inp-name").value.trim();
+  const phone = document.getElementById("inp-phone").value.trim();
+  const utr = document.getElementById("inp-utr").value.trim();
+  const btn = document.getElementById("submitBtn");
+  const valid = name.length >= 2 && phone.length >= 10 && utr.length >= 10;
+  btn.disabled = !valid;
+  return valid;
+}
+
+/* ═══ SUBMIT PAYMENT ═══ */
+function submitPayment() {
+  if (!validateForm()) return;
+  const name = document.getElementById("inp-name").value.trim();
+  const phone = document.getElementById("inp-phone").value.trim();
+  const utr = document.getElementById("inp-utr").value.trim();
+
+  // Animate button
+  const btn = document.getElementById("submitBtn");
+  document.getElementById("submit-icon").textContent = "⏳";
+  document.getElementById("submit-text").textContent = "Submitting...";
+  btn.disabled = true;
+
+  // Save to localStorage
+  const submission = { name, phone, utr, time: new Date().toISOString(), amount: "₹49" };
+  localStorage.setItem("uplinkai_payment_" + Date.now(), JSON.stringify(submission));
+
+  // Show submitted UTR on pending screen
+  document.getElementById("submitted-utr").textContent = utr;
+
+  setTimeout(() => {
+    // Auto-send WhatsApp notification to team
+    const waMsg = encodeURIComponent(
+      `🔔 *NEW PREMIUM PAYMENT SUBMITTED*\n\n` +
+      `👤 Name: ${name}\n` +
+      `📞 WhatsApp: ${phone}\n` +
+      `🆔 UTR/Transaction ID: ${utr}\n` +
+      `💰 Amount: ₹49\n` +
+      `🕐 Time: ${new Date().toLocaleString("en-IN")}\n\n` +
+      `Please verify and add to Premium WhatsApp Group.`
+    );
+    window.open(`https://wa.me/${CONFIG.waNumber}?text=${waMsg}`, "_blank");
+
+    goToStage(3);
+    showToast("✅ Payment details submitted!", "green");
+  }, 1200);
+}
+
+/* ═══ WHATSAPP VERIFICATION MESSAGE ═══ */
+function sendWhatsAppVerification() {
+  const utr = document.getElementById("submitted-utr").textContent;
+  const name = document.getElementById("inp-name").value.trim();
+  const phone = document.getElementById("inp-phone").value.trim();
+  const msg = encodeURIComponent(
+    `Hi UpLinkAI! I've paid ₹99 for Premium Membership.\n\n` +
+    `👤 Name: ${name}\n` +
+    `📞 My WhatsApp: ${phone}\n` +
+    `🆔 UTR: ${utr}\n\n` +
+    `Please verify and add me to the Premium Group. Thank you!`
+  );
+  window.open(`https://wa.me/${CONFIG.waNumber}?text=${msg}`, "_blank");
+}
+
+/* ═══ UTR HELP ═══ */
+function showUTRHelp() {
+  showToast("UTR = 12-digit code in your UPI app after payment. Go to: UPI App → History → This Transaction → Reference ID", "blue");
+}
+
+/* ═══ TOAST ═══ */
+function showToast(msg, type = "green") {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.className = "toast show " + type;
+  clearTimeout(t._to);
+  t._to = setTimeout(() => t.classList.remove("show"), 4000);
+}
+
+/* ═══ RESTORE STATE ═══ */
+window.addEventListener("load", () => {
+  // If coming from URL with ?verified=1, jump to access stage
+  if (window.location.search.includes("verified=1")) goToStage(4);
+});
+</script><script>
+(function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="v68K1EcQYm0GYA3hyDbH8";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>UpLinkAI — Premium Membership ₹49</title>
+<link rel="icon" type="image/png" href="uplinkai-logo.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#07112b;--blue:#1246c6;--mid:#2460eb;--sky:#38bdf8;
+  --emerald:#10b981;--amber:#f59e0b;--rose:#f43f5e;--violet:#7c3aed;
+  --wa:#25D366;--wa2:#128C7E;--upi:#5F259F;
+  --bg:#f4f7ff;--card:#fff;--border:#e4eaf5;--text:#0f1f3d;--muted:#64748b;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+h1,h2,h3,h4{font-family:'Sora',sans-serif;}
+a{text-decoration:none;color:inherit;}
+img{display:block;max-width:100%;}
+
+/* HEADER */
+.hdr{background:rgba(7,17,43,0.97);padding:0 24px;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;border-bottom:1px solid rgba(255,255,255,0.07);}
+.hdr-logo{display:flex;align-items:center;gap:8px;}
+.hdr-logo img{height:28px;width:28px;border-radius:7px;object-fit:contain;}
+.hdr-logo-text{font-family:'Sora',sans-serif;font-size:16px;font-weight:800;background:linear-gradient(135deg,#fff,var(--sky));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hdr-back{font-size:12.5px;font-weight:600;color:rgba(255,255,255,0.45);border:1px solid rgba(255,255,255,0.12);padding:5px 12px;border-radius:7px;transition:color 0.2s;}
+.hdr-back:hover{color:#fff;}
+
+/* HERO STRIP */
+.hero-strip{
+  background:linear-gradient(135deg,#060f22,#0d2060,#1246c6);
+  padding:52px 24px 44px;text-align:center;position:relative;overflow:hidden;
+}
+.hero-strip::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.018) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;}
+.hs-inner{position:relative;z-index:1;max-width:560px;margin:0 auto;}
+.hs-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.4);color:#fbbf24;font-size:11.5px;font-weight:800;padding:5px 16px;border-radius:999px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px;animation:fadeUp 0.7s ease both;}
+.blink-dot{width:6px;height:6px;background:#fbbf24;border-radius:50%;animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.3;transform:scale(1.6);}}
+.hs-title{font-size:clamp(28px,5vw,46px);font-weight:800;color:#fff;letter-spacing:-1px;line-height:1.08;margin-bottom:12px;animation:fadeUp 0.8s ease 0.06s both;}
+.hs-title span{background:linear-gradient(90deg,#fbbf24,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hs-sub{font-size:15px;color:rgba(255,255,255,0.58);line-height:1.65;animation:fadeUp 0.9s ease 0.12s both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* STEPS INDICATOR */
+.steps-bar{display:flex;align-items:center;justify-content:center;gap:0;max-width:480px;margin:32px auto 0;padding:0 24px;}
+.step-item{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;}
+.step-circle{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;font-family:'Sora',sans-serif;border:2px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.4);background:rgba(255,255,255,0.05);transition:all 0.4s;}
+.step-circle.active{border-color:var(--amber);color:#fff;background:rgba(245,158,11,0.2);}
+.step-circle.done{border-color:var(--emerald);color:var(--emerald);background:rgba(16,185,129,0.15);}
+.step-label{font-size:10px;font-weight:700;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.5px;transition:color 0.4s;white-space:nowrap;}
+.step-label.active{color:rgba(255,255,255,0.75);}
+.step-label.done{color:var(--emerald);}
+.step-line{height:2px;flex:1;background:rgba(255,255,255,0.1);margin-bottom:22px;transition:background 0.4s;}
+.step-line.done{background:var(--emerald);}
+
+/* MAIN */
+.pay-main{max-width:560px;margin:0 auto;padding:32px 20px 80px;}
+
+/* STAGE CARDS */
+.stage{display:none;animation:fadeUp 0.5s ease both;}
+.stage.active{display:block;}
+
+/* ── STAGE 1: PLAN ── */
+.plan-card{
+  background:var(--card);border:1.5px solid var(--border);border-radius:20px;
+  overflow:hidden;box-shadow:0 4px 24px rgba(18,70,198,0.08);margin-bottom:16px;
+}
+.plan-header{
+  padding:24px 24px 20px;
+  background:linear-gradient(135deg,rgba(18,70,198,0.06),rgba(56,189,248,0.04));
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:14px;
+}
+.plan-icon{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--amber),#f97316);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.plan-title{font-size:18px;font-weight:800;color:var(--navy);}
+.plan-sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.plan-body{padding:20px 24px;}
+.plan-price-row{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.plan-price{font-size:40px;font-weight:800;color:var(--navy);font-family:'Sora',sans-serif;}
+.plan-price-meta{display:flex;flex-direction:column;gap:3px;}
+.plan-original{font-size:14px;color:var(--muted);text-decoration:line-through;}
+.plan-save{font-size:12px;background:#d1fae5;color:#065f46;padding:2px 9px;border-radius:999px;font-weight:700;display:inline-block;}
+.features-list{display:flex;flex-direction:column;gap:9px;margin-bottom:22px;}
+.feat-item{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text);}
+.feat-check{width:22px;height:22px;border-radius:6px;background:#d1fae5;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+.btn-proceed{
+  width:100%;padding:15px;
+  background:linear-gradient(135deg,var(--navy),var(--mid));
+  color:#fff;font-size:15px;font-weight:700;font-family:'Sora',sans-serif;
+  border:none;border-radius:14px;cursor:pointer;
+  box-shadow:0 6px 22px rgba(18,70,198,0.3);
+  transition:transform 0.2s,box-shadow 0.2s;
+  position:relative;overflow:hidden;
+}
+.btn-proceed::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,0.07),transparent);transform:translateX(-100%);transition:transform 0.5s;}
+.btn-proceed:hover::before{transform:translateX(100%);}
+.btn-proceed:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(18,70,198,0.4);}
+.trust-row{display:flex;gap:14px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);}
+
+/* ── STAGE 2: PAYMENT ── */
+.pay-card{background:var(--card);border:1.5px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(18,70,198,0.08);}
+.pay-card-header{padding:20px 24px;background:linear-gradient(135deg,rgba(95,37,159,0.06),rgba(18,70,198,0.04));border-bottom:1px solid var(--border);}
+.pay-card-title{font-size:16px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px;}
+.pay-card-sub{font-size:12.5px;color:var(--muted);margin-top:3px;}
+.pay-amount-strip{background:linear-gradient(135deg,var(--upi),#7c3aed);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;}
+.pa-label{font-size:13px;font-weight:600;color:rgba(255,255,255,0.7);}
+.pa-amount{font-size:24px;font-weight:800;color:#fff;font-family:'Sora',sans-serif;}
+.pay-card-body{padding:24px;}
+
+/* UPI section */
+.upi-tabs{display:flex;gap:0;background:#f1f5f9;border-radius:10px;padding:3px;margin-bottom:20px;}
+.upi-tab{flex:1;padding:9px;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;transition:all 0.2s;}
+.upi-tab.active{background:#fff;color:var(--navy);box-shadow:0 1px 6px rgba(0,0,0,0.08);}
+.upi-panel{display:none;}
+.upi-panel.active{display:block;}
+
+/* QR display */
+.qr-wrap{text-align:center;padding:20px 0;}
+.qr-box{
+  display:inline-block;padding:16px;background:#fff;
+  border:3px solid var(--upi);border-radius:16px;
+  box-shadow:0 6px 24px rgba(95,37,159,0.15);
+  position:relative;
+}
+.qr-img{width:200px;height:200px;border-radius:8px;}
+.qr-placeholder{
+  width:200px;height:200px;border-radius:8px;
+  background:linear-gradient(135deg,#f8f0ff,#ede9fe);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;border:2px dashed rgba(95,37,159,0.3);
+}
+.qr-placeholder-icon{font-size:40px;}
+.qr-placeholder-text{font-size:12px;font-weight:600;color:var(--upi);text-align:center;line-height:1.4;}
+.qr-label{font-size:11px;color:var(--muted);margin-top:10px;font-weight:600;letter-spacing:0.5px;}
+.upi-id-box{
+  background:#f8f0ff;border:1.5px solid rgba(95,37,159,0.2);
+  border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;
+}
+.upi-id-text{font-family:'DM Mono',monospace;font-size:15px;font-weight:500;color:var(--upi);}
+.copy-btn{background:var(--upi);color:#fff;border:none;padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity 0.2s;}
+.copy-btn:hover{opacity:0.85;}
+.upi-apps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;}
+.app-btn{display:flex;align-items:center;gap:6px;padding:8px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:12.5px;font-weight:600;color:var(--text);background:#fff;transition:all 0.2s;cursor:pointer;}
+.app-btn:hover{border-color:var(--upi);color:var(--upi);}
+
+/* UTR form */
+.utr-section{margin-top:20px;}
+.utr-label-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.utr-label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0.8px;text-transform:uppercase;}
+.utr-help{font-size:11.5px;color:var(--blue);cursor:pointer;}
+.form-input{
+  width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:12px;
+  font-size:14.5px;font-family:'DM Mono',monospace;color:var(--text);
+  background:#fafbff;outline:none;transition:border-color 0.2s,box-shadow 0.2s;margin-bottom:12px;
+}
+.form-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(18,70,198,0.08);}
+.form-input::placeholder{font-family:'DM Sans',sans-serif;color:#bcc4d2;}
+.name-input{font-family:'DM Sans',sans-serif;}
+.form-note{font-size:12px;color:var(--muted);line-height:1.55;margin-bottom:16px;}
+.form-note strong{color:var(--text);}
+
+.btn-submit{
+  width:100%;padding:15px;
+  background:linear-gradient(135deg,var(--emerald),#059669);
+  color:#fff;font-size:15px;font-weight:700;font-family:'Sora',sans-serif;
+  border:none;border-radius:14px;cursor:pointer;
+  box-shadow:0 6px 22px rgba(16,185,129,0.3);
+  transition:transform 0.2s,box-shadow 0.2s;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(16,185,129,0.4);}
+.btn-submit:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+
+/* ── STAGE 3: PENDING ── */
+.pending-card{background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:36px 28px;text-align:center;box-shadow:0 4px 24px rgba(18,70,198,0.08);}
+.pending-icon{font-size:52px;margin-bottom:16px;animation:bounce 1.2s ease-in-out infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+.pending-title{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:8px;}
+.pending-sub{font-size:14px;color:var(--muted);line-height:1.65;max-width:380px;margin:0 auto 24px;}
+.pending-utr{
+  background:#f8faff;border:1.5px solid var(--border);border-radius:12px;
+  padding:14px 18px;margin-bottom:20px;text-align:left;
+}
+.putr-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:4px;}
+.putr-value{font-family:'DM Mono',monospace;font-size:15px;font-weight:600;color:var(--navy);}
+.timer-box{
+  background:linear-gradient(135deg,rgba(245,158,11,0.08),rgba(249,115,22,0.06));
+  border:1.5px solid rgba(245,158,11,0.25);border-radius:12px;
+  padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;gap:10px;
+}
+.timer-icon{font-size:20px;}
+.timer-text{font-size:13.5px;color:#92400e;font-weight:600;line-height:1.5;}
+.btn-wa-check{
+  width:100%;padding:14px;background:#25D366;color:#fff;
+  font-size:14.5px;font-weight:700;font-family:'Sora',sans-serif;
+  border:none;border-radius:12px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 6px 20px rgba(37,211,102,0.3);transition:transform 0.2s,box-shadow 0.2s;
+  margin-bottom:10px;
+}
+.btn-wa-check:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(37,211,102,0.4);}
+
+/* ── STAGE 4: ACCESS GRANTED ── */
+.access-card{background:var(--card);border:2px solid #a7f3d0;border-radius:20px;padding:36px 28px;text-align:center;box-shadow:0 4px 32px rgba(16,185,129,0.12);}
+.access-anim{font-size:60px;margin-bottom:16px;animation:pop 0.6s cubic-bezier(0.34,1.56,0.64,1) both;}
+@keyframes pop{from{transform:scale(0) rotate(-20deg);opacity:0;}to{transform:scale(1) rotate(0);opacity:1;}}
+.access-title{font-size:24px;font-weight:800;color:var(--navy);margin-bottom:6px;}
+.access-sub{font-size:14.5px;color:var(--muted);line-height:1.65;max-width:380px;margin:0 auto 24px;}
+.access-links{display:flex;flex-direction:column;gap:10px;}
+.al-btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px;border-radius:12px;font-size:14.5px;font-weight:700;
+  font-family:'Sora',sans-serif;transition:transform 0.2s,box-shadow 0.2s;
+  border:none;cursor:pointer;
+}
+.alb-wa-group{background:#25D366;color:#fff;box-shadow:0 5px 18px rgba(37,211,102,0.35);}
+.alb-wa-group:hover{transform:translateY(-2px);box-shadow:0 9px 26px rgba(37,211,102,0.45);}
+.alb-wa-direct{background:#128C7E;color:#fff;}
+.alb-wa-direct:hover{transform:translateY(-2px);}
+.alb-opp{background:linear-gradient(135deg,var(--violet),var(--mid));color:#fff;}
+.alb-opp:hover{transform:translateY(-2px);}
+.access-note{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.6;}
+.confetti-bar{height:6px;background:linear-gradient(90deg,#10b981,#3b82f6,#8b5cf6,#f59e0b,#ef4444);border-radius:3px;margin-bottom:20px;animation:slide-in 0.8s ease both;}
+@keyframes slide-in{from{transform:scaleX(0);transform-origin:left;}to{transform:scaleX(1);}}
+
+/* SECURITY BADGE */
+.security-strip{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px;}
+.sec-badge{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);font-weight:600;}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);z-index:9999;background:var(--navy);color:#fff;font-size:13.5px;font-weight:600;padding:12px 22px;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,0.2);opacity:0;pointer-events:none;transition:all 0.3s;white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+.toast.green{border-left:4px solid var(--emerald);}
+.toast.blue{border-left:4px solid var(--sky);}
+
+/* RESPONSIVE */
+@media(max-width:480px){
+  .steps-bar{padding:0 12px;}
+  .step-label{font-size:9px;}
+  .pay-main{padding:24px 16px 60px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-logo">
+    <img src="uplinkai-logo.png" alt="UpLinkAI" onerror="this.style.display='none'"/>
+    <span class="hdr-logo-text">UpLinkAI</span>
+  </div>
+  <a class='hdr-back' href='/'>← Back to Home</a>
+</header>
+
+<!-- HERO -->
+<div class="hero-strip">
+  <div class="hs-inner">
+    <div class="hs-badge"><span class="blink-dot"></span>Limited Offer · Only ₹49</div>
+    <h1 class="hs-title">Get <span>Premium</span><br/>Membership</h1>
+    <p class="hs-sub">Pay ₹49 via UPI · Submit your UTR · Get instant access to mentorship, community & career opportunities</p>
+  </div>
+
+  <!-- Steps -->
+  <div class="steps-bar" id="steps-bar">
+    <div class="step-item">
+      <div class="step-circle active" id="sc1">1</div>
+      <div class="step-label active" id="sl1">Choose Plan</div>
+    </div>
+    <div class="step-line" id="line1"></div>
+    <div class="step-item">
+      <div class="step-circle" id="sc2">2</div>
+      <div class="step-label" id="sl2">Pay ₹49</div>
+    </div>
+    <div class="step-line" id="line2"></div>
+    <div class="step-item">
+      <div class="step-circle" id="sc3">3</div>
+      <div class="step-label" id="sl3">Verify</div>
+    </div>
+    <div class="step-line" id="line3"></div>
+    <div class="step-item">
+      <div class="step-circle" id="sc4">🎉</div>
+      <div class="step-label" id="sl4">Access!</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="pay-main">
+
+  <!-- ═══ STAGE 1: PLAN ═══ -->
+  <div class="stage active" id="stage1">
+    <div class="plan-card">
+      <div class="plan-header">
+        <div class="plan-icon">⭐</div>
+        <div>
+          <div class="plan-title">UpLinkAI Premium Membership</div>
+          <div class="plan-sub">One-time payment · Full opportunity access . valid till terms & conditions </div>
+        </div>
+      </div>
+      <div class="plan-body">
+        <div class="plan-price-row">
+          <div class="plan-price">₹49</div>
+          <div class="plan-price-meta">
+            <span class="plan-original">₹199</span>
+            <span class="plan-save">75% OFF — Launch Price</span>
+          </div>
+        </div>
+        <div class="features-list">
+          <div class="feat-item"><div class="feat-check">✅</div>Access to exclusive WhatsApp mentorship group</div>
+          <div class="feat-item"><div class="feat-check">✅</div>1:1 career guidance from UpLinkAI team</div>
+          <div class="feat-item"><div class="feat-check">✅</div>Job & internship referrals (insider opportunities)</div>
+          <div class="feat-item"><div class="feat-check">✅</div>Resume review by our team</div>
+          <div class="feat-item"><div class="feat-check">✅</div>Priority access to new tools & features</div>
+          <div class="feat-item"><div class="feat-check">✅</div>Shoutouts & LinkedIn recommendations</div>
+          <div class="feat-item"><div class="feat-check">✅</div>Peer learning with 5000+ students</div>
+          <div class="feat-item"><div class="feat-check">✅</div>Premium resume PDF download</div>
+        </div>
+        <button class="btn-proceed" onclick="goToStage(2)">
+          ✨ Proceed to Pay ₹49 →
+        </button>
+        <div class="trust-row">
+          <span class="trust-item">🔒 Secure UPI Payment</span>
+          <span class="trust-item">⚡ Instant Access</span>
+          <span class="trust-item">💯 No Hidden Fees</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ STAGE 2: PAYMENT ═══ -->
+  <div class="stage" id="stage2">
+    <div class="pay-card">
+      <div class="pay-card-header">
+        <div class="pay-card-title">💳 Complete Your Payment</div>
+        <div class="pay-card-sub">Pay via UPI — GPay, PhonePe, Paytm, BHIM or any UPI app</div>
+      </div>
+      <div class="pay-amount-strip">
+        <span class="pa-label">Amount to Pay</span>
+        <span class="pa-amount">₹49</span>
+      </div>
+      <div class="pay-card-body">
+
+        <!-- UPI METHOD TABS -->
+        <div class="upi-tabs">
+          <button class="upi-tab active" onclick="switchUPITab('qr',this)">📷 Scan QR</button>
+          <button class="upi-tab" onclick="switchUPITab('id',this)">📱 UPI ID</button>
+          <button class="upi-tab" onclick="switchUPITab('apps',this)">⚡ Pay Apps</button>
+        </div>
+
+        <!-- QR TAB -->
+        <div class="upi-panel active" id="upi-qr">
+          <div class="qr-wrap">
+            <div class="qr-box">
+              <img src="uplinkaipay-official.jpeg" class="qr-img" alt="UpLinkAI UPI QR Code" id="qr-image"/>
+             
+            </div>
+            <div class="qr-label">SCAN WITH ANY UPI APP</div>
+          </div>
+          <div style="text-align:center;font-size:13px;color:var(--muted);margin-top:-8px;">
+            Open GPay / PhonePe / Paytm → Scan QR → Pay <strong style="color:var(--navy);">₹49</strong>
+          </div>
+        </div>
+
+        <!-- UPI ID TAB -->
+        <div class="upi-panel" id="upi-id">
+          <div style="margin-bottom:10px;font-size:13.5px;color:var(--muted);">Copy this UPI ID and pay ₹49 from any UPI app:</div>
+          <div class="upi-id-box">
+            <!-- REPLACE with your actual UPI ID below -->
+            <span class="upi-id-text" id="upi-id-text">uplinkaipay@postbank</span>
+            <button class="copy-btn" onclick="copyUPI()">Copy</button>
+          </div>
+          <div style="font-size:12.5px;color:var(--muted);line-height:1.6;">
+            1. Open GPay, PhonePe, Paytm or any UPI app<br/>
+            2. Go to "Send Money" or "Pay" section<br/>
+            3. Enter UPI ID above and pay <strong>exactly ₹49</strong><br/>
+            4. Note down the 12-digit UTR/Transaction ID
+          </div>
+        </div>
+
+        <!-- APPS TAB -->
+        <div class="upi-panel" id="upi-apps">
+          <div style="font-size:13.5px;color:var(--muted);margin-bottom:14px;">Click your payment app to open and pay directly:</div>
+          <div class="upi-apps" style="flex-direction:column;gap:10px;">
+            <!-- REPLACE YOUR_UPI_ID in all links below -->
+            <a href="upi://pay?pa=uplinkaipay@postbank&pn=UpLinkAI&am=49&cu=INR&tn=UpLinkAI+Premium+Membership" class="app-btn" style="justify-content:center;border-color:rgba(37,211,102,0.3);background:#f0fdf4;">
+              <span style="font-size:18px;">📱</span> <span style="font-weight:700;color:#065f46;">Open UPI App to Pay ₹49</span>
+            </a>
+            <a href="gpay://upi/pay?pa=uplinkaipay@postbank&pn=UpLinkAI&am=49&cu=INR" class="app-btn" style="justify-content:center;">
+              <span>🟢</span> Pay with Google Pay
+            </a>
+            <a href="phonepe://pay?pa=uplinkaipay@postbank&pn=UpLinkAI&am=49&cu=INR" class="app-btn" style="justify-content:center;">
+              <span>🟣</span> Pay with PhonePe
+            </a>
+            <a href="paytmmp://pay?pa=uplinkaipay@postbank&pn=UpLinkAI&am=49&cu=INR" class="app-btn" style="justify-content:center;">
+              <span>🔵</span> Pay with Paytm
+            </a>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:12px;text-align:center;">App links work on mobile. On desktop, use Scan QR tab.</div>
+        </div>
+
+        <!-- UTR SUBMISSION -->
+        <div class="utr-section">
+          <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;"/>
+          <div style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px;">✅ After paying, enter your details below:</div>
+          <div style="font-size:12.5px;color:var(--muted);margin-bottom:16px;">We verify your payment and unlock access immediately.</div>
+
+          <div class="utr-label-row">
+            <div class="utr-label">Your Full Name *</div>
+          </div>
+          <input class="form-input name-input" id="inp-name" type="text" placeholder="Saurabh Tripathi" oninput="validateForm()"/>
+
+          <div class="utr-label-row">
+            <div class="utr-label">WhatsApp Number *</div>
+          </div>
+          <input class="form-input name-input" id="inp-phone" type="tel" placeholder="+91 98765 43210" oninput="validateForm()"/>
+
+          <div class="utr-label-row">
+            <div class="utr-label">UTR / Transaction ID *</div>
+            <span class="utr-help" onclick="showUTRHelp()">Where to find? ↗</span>
+          </div>
+          <input class="form-input" id="inp-utr" type="text" placeholder="e.g. 424301234567" maxlength="20" oninput="validateForm()"/>
+
+          <div class="form-note">
+            <strong>Where to find UTR?</strong> After payment → open your UPI app → Transaction history → click on this payment → copy the 12-digit UTR or Reference ID.
+          </div>
+
+          <button class="btn-submit" id="submitBtn" onclick="submitPayment()" disabled>
+            <span id="submit-icon">✅</span>
+            <span id="submit-text">Confirm Payment & Get Access</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="security-strip" style="margin-top:16px;">
+      <span class="sec-badge">🔒 No card data stored</span>
+      <span class="sec-badge">⚡ Verified in minutes</span>
+      <span class="sec-badge">💯 Manual verification</span>
+    </div>
+  </div>
+
+  <!-- ═══ STAGE 3: PENDING VERIFICATION ═══ -->
+  <div class="stage" id="stage3">
+    <div class="pending-card">
+      <div class="pending-icon">⏳</div>
+      <h2 class="pending-title">Payment Submitted!</h2>
+      <p class="pending-sub">Your details have been received. Our team is verifying your payment — this usually takes <strong>5–30 minutes</strong> during business hours.</p>
+
+      <div class="pending-utr">
+        <div class="putr-label">Your Submitted UTR</div>
+        <div class="putr-value" id="submitted-utr">—</div>
+      </div>
+
+      <div class="timer-box">
+        <div class="timer-icon">💬</div>
+        <div class="timer-text">While you wait — message us on WhatsApp with your UTR for <strong>faster verification</strong> (usually done in minutes).</div>
+      </div>
+
+      <button class="btn-wa-check" onclick="sendWhatsAppVerification()">
+        💬 Message Team for Fast Verification
+      </button>
+
+      <div style="font-size:12.5px;color:var(--muted);text-align:center;line-height:1.6;">
+        Once verified, you'll receive the WhatsApp group link directly from our team.<br/>
+        <a href="mailto:uplinkai.connect@gmail.com" style="color:var(--blue);">uplinkai.connect@gmail.com</a> for help.
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;"/>
+      <div style="text-align:center;">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">Already verified? Click below to see your extra access:</div>
+        <button onclick="goToStage(4)" style="padding:11px 22px;background:linear-gradient(135deg,var(--emerald),#059669);color:#fff;border:none;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:'Sora',sans-serif;">
+          I'm Verified → Get Access
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ STAGE 4: ACCESS GRANTED ═══ -->
+  <div class="stage" id="stage4">
+    <div class="access-card">
+      <div class="confetti-bar"></div>
+      <div class="access-anim">🎉</div>
+      <h2 class="access-title">Welcome to UpLinkAI Premium!</h2>
+      <p class="access-sub">Your payment is confirmed. You now have full access to the UpLinkAI mentorship community, career resources and team support.checkout message from team side </p>
+
+      <div class="access-links">
+        <a href="https://chat.whatsapp.com/FvAxbklgqjh7yTZ4CIm5b6" target="_blank" rel="noopener" class="al-btn alb-wa-group">
+          📱 Join  WhatsApp community Group →
+        </a>
+        <a href="https://wa.me/919286297695?text=Hi%20UpLinkAI!%20I%20just%20joined%20Premium.%20Ready%20for%20mentorship!" target="_blank" rel="noopener" class="al-btn alb-wa-direct">
+          💬 Message Team Directly
+        </a>
+        <a class='al-btn alb-opp' href='/opportunities'>
+          🚀 Explore Exclusive Opportunities
+        </a>
+      </div>
+
+      <div class="access-note">
+        ✅ Bookmark this page. Your premium access is permanent.<br/>
+        Questions? WhatsApp: <strong>+91 9286297695</strong> or email <strong>uplinkai.connect@gmail.com</strong>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* ═══ CONFIG — REPLACE THESE ═══ */
+const CONFIG = {
+  upiId: "uplinkaipay@postbank",            // ← REPLACE with your real UPI ID
+  upiName: "UpLinkAI",
+  amount: "49",
+  waNumber: "919286297695",          // ← Your WhatsApp number (with country code, no +)
+  waGroup: "https://chat.whatsapp.com/FvAxbklgqjh7yTZ4CIm5b6",
+  // qrImageUrl: "uplinkai-upi-qr.png"  // ← Uncomment and add your QR image path
+};
+
+/* ═══ STAGE NAVIGATION ═══ */
+let currentStage = 1;
+function goToStage(n) {
+  document.getElementById("stage" + currentStage).classList.remove("active");
+  document.getElementById("stage" + n).classList.add("active");
+  currentStage = n;
+  updateSteps(n);
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function updateSteps(n) {
+  for (let i = 1; i <= 4; i++) {
+    const sc = document.getElementById("sc" + i);
+    const sl = document.getElementById("sl" + i);
+    if (!sc) continue;
+    sc.classList.remove("active","done");
+    sl.classList.remove("active","done");
+    if (i < n) { sc.classList.add("done"); sl.classList.add("done"); if(i<4){const line=document.getElementById("line"+i);if(line)line.classList.add("done");} }
+    else if (i === n) { sc.classList.add("active"); sl.classList.add("active"); }
+  }
+}
+
+/* ═══ UPI TABS ═══ */
+function switchUPITab(tab, btn) {
+  document.querySelectorAll(".upi-tab").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".upi-panel").forEach(p => p.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("upi-" + tab).classList.add("active");
+}
+
+/* ═══ COPY UPI ═══ */
+function copyUPI() {
+  navigator.clipboard?.writeText(CONFIG.upiId);
+  showToast("📋 UPI ID copied: " + CONFIG.upiId, "blue");
+}
+
+/* ═══ FORM VALIDATION ═══ */
+function validateForm() {
+  const name = document.getElementById("inp-name").value.trim();
+  const phone = document.getElementById("inp-phone").value.trim();
+  const utr = document.getElementById("inp-utr").value.trim();
+  const btn = document.getElementById("submitBtn");
+  const valid = name.length >= 2 && phone.length >= 10 && utr.length >= 10;
+  btn.disabled = !valid;
+  return valid;
+}
+
+/* ═══ SUBMIT PAYMENT ═══ */
+function submitPayment() {
+  if (!validateForm()) return;
+  const name = document.getElementById("inp-name").value.trim();
+  const phone = document.getElementById("inp-phone").value.trim();
+  const utr = document.getElementById("inp-utr").value.trim();
+
+  // Animate button
+  const btn = document.getElementById("submitBtn");
+  document.getElementById("submit-icon").textContent = "⏳";
+  document.getElementById("submit-text").textContent = "Submitting...";
+  btn.disabled = true;
+
+  // Save to localStorage
+  const submission = { name, phone, utr, time: new Date().toISOString(), amount: "₹49" };
+  localStorage.setItem("uplinkai_payment_" + Date.now(), JSON.stringify(submission));
+
+  // Show submitted UTR on pending screen
+  document.getElementById("submitted-utr").textContent = utr;
+
+  setTimeout(() => {
+    // Auto-send WhatsApp notification to team
+    const waMsg = encodeURIComponent(
+      `🔔 *NEW PREMIUM PAYMENT SUBMITTED*\n\n` +
+      `👤 Name: ${name}\n` +
+      `📞 WhatsApp: ${phone}\n` +
+      `🆔 UTR/Transaction ID: ${utr}\n` +
+      `💰 Amount: ₹49\n` +
+      `🕐 Time: ${new Date().toLocaleString("en-IN")}\n\n` +
+      `Please verify and add to Premium WhatsApp Group.`
+    );
+    window.open(`https://wa.me/${CONFIG.waNumber}?text=${waMsg}`, "_blank");
+
+    goToStage(3);
+    showToast("✅ Payment details submitted!", "green");
+  }, 1200);
+}
+
+/* ═══ WHATSAPP VERIFICATION MESSAGE ═══ */
+function sendWhatsAppVerification() {
+  const utr = document.getElementById("submitted-utr").textContent;
+  const name = document.getElementById("inp-name").value.trim();
+  const phone = document.getElementById("inp-phone").value.trim();
+  const msg = encodeURIComponent(
+    `Hi UpLinkAI! I've paid ₹99 for Premium Membership.\n\n` +
+    `👤 Name: ${name}\n` +
+    `📞 My WhatsApp: ${phone}\n` +
+    `🆔 UTR: ${utr}\n\n` +
+    `Please verify and add me to the Premium Group. Thank you!`
+  );
+  window.open(`https://wa.me/${CONFIG.waNumber}?text=${msg}`, "_blank");
+}
+
+/* ═══ UTR HELP ═══ */
+function showUTRHelp() {
+  showToast("UTR = 12-digit code in your UPI app after payment. Go to: UPI App → History → This Transaction → Reference ID", "blue");
+}
+
+/* ═══ TOAST ═══ */
+function showToast(msg, type = "green") {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.className = "toast show " + type;
+  clearTimeout(t._to);
+  t._to = setTimeout(() => t.classList.remove("show"), 4000);
+}
+
+/* ═══ RESTORE STATE ═══ */
+window.addEventListener("load", () => {
+  // If coming from URL with ?verified=1, jump to access stage
+  if (window.location.search.includes("verified=1")) goToStage(4);
+});
+</script><
+<script>
+(function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="v68K1EcQYm0GYA3hyDbH8";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+</script></body>
+</html>
